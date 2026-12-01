@@ -87,7 +87,7 @@
   <p>Complete the purple cells on <strong>Risk 1, Risk 2, and Risk 3</strong> using each client&rsquo;s own selected securities and saved prices.</p>
   <ul style="padding-left:24px;">
     <li style="margin:8px 0;"><strong>Monthly price returns, C10:L69:</strong> current close divided by preceding close, minus 1. For Client 1&rsquo;s first return, the underlying calculation is <code>='History 1'!C84/'History 1'!C83-1</code>. Check for two numeric, positive prices before dividing. Fill down 60 months and across 10 securities.</li>
-    <li style="margin:8px 0;"><strong>Annual covariance, C76:L85:</strong> use <code>COVARIANCE.S</code> for each pair of monthly return series, multiplied by 12. Build a <strong>10 &times; 10 matrix</strong>. Check symmetry; the diagonal is annual variance.</li>
+    <li style="margin:8px 0;"><strong>Build the annual covariance matrix on each Risk tab, C76:L85.</strong> Enter a formula using <code>COVARIANCE.S</code> for each pair of monthly return series and multiply by 12. Fill all 100 cells of the <strong>10 &times; 10 matrix</strong>. Check that the matrix is symmetric and that the diagonal contains the individual securities&rsquo; annual variances.</li>
     <li style="margin:8px 0;"><strong>Correlation, C91:L100:</strong> use <code>CORREL</code> on the same aligned series. The diagonal should equal 1.</li>
     <li style="margin:8px 0;"><strong>Statistics, C105:F114:</strong> use <code>AVERAGE</code> and <code>STDEV.S</code>. Annual arithmetic mean = monthly mean &times; 12. Annual SD = monthly sample SD &times; <code>SQRT(12)</code>.</li>
   </ul>
@@ -102,6 +102,7 @@
     <li style="margin:8px 0;">Review the linked expected total returns in column I and downside total returns in column J. Confirm that each security uses its own sector/category reference mean plus the matching Equity, Bond or Cash change. Its downside must use that category&rsquo;s SD. Holdings in the same class can therefore have different expected and downside returns.</li>
     <li style="margin:8px 0;">Copy <strong>C32:C41</strong> and <strong>paste values into D32:D41</strong>. Preserve column C as the initial allocation. Solver will change only column D.</li>
   </ol>
+  <p><strong>Leave rows 55&ndash;64 on each Client tab alone.</strong> The formulas in <strong>C55:E64</strong> multiply the completed annual covariance matrix by the portfolio weights. Each allocation column fills automatically once all 10 histories show <strong>Ready</strong> in <strong>C151:L151</strong> on the matching History tab, all 600 monthly returns and all 100 covariance entries are numeric on the matching Risk tab, and that allocation column has 10 numeric weights in rows <strong>32&ndash;41</strong>. Row 46 uses these results to calculate portfolio variance. Row 47 shows portfolio standard deviation.</p>
 
   <h2 style="color:#16324F;font-size:22px;margin:28px 0 10px;">Step 6 &mdash; Run Solver for each client</h2>
   <p><strong>Purpose:</strong> Find the lowest modeled portfolio variance while meeting the return goal, security weight limits, and client constraints. A mathematical result still needs your investment judgment.</p>
