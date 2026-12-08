@@ -233,7 +233,11 @@ for (const resource of model.resources) {
   if (/instructor|solution|answer[ _-]?key/i.test(`${resource.label} ${resource.path}`)) {
     fail(`Private-looking resource found in public manifest: ${resource.id}.`);
   }
-  if (!(await exists(path.join(rootDir, resource.path)))) fail(`Missing resource file: ${resource.path}.`);
+  if (/^https:\/\//i.test(resource.path)) {
+    if (!URL.canParse(resource.path)) fail(`Invalid resource URL: ${resource.path}.`);
+  } else if (!(await exists(path.join(rootDir, resource.path)))) {
+    fail(`Missing resource file: ${resource.path}.`);
+  }
 }
 
 for (const phase of model.phases) {

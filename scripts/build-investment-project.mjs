@@ -34,7 +34,7 @@ const portfolioStressPath = "project/portfolio-management-stress-testing.html";
 const canvasSubmissionPath = "project/canvas-submission-guide.html";
 const roadmapPath = "project/roadmap.html";
 const assetVersion = "20261109-phase-three-portfolios";
-const prefixPath = (prefix, target) => `${prefix}${target}`;
+const prefixPath = (prefix, target) => /^https:\/\//i.test(target) ? target : `${prefix}${target}`;
 
 function siteHeader(prefix, navCurrent = "") {
   const navItems = [
@@ -262,6 +262,7 @@ function projectDecisionLogMarkup(prefix, { includeSaveReminder = false } = {}) 
 function landingPage() {
   const firstPhasePath = phasePath(model.phases[0]);
   const checklistPdf = resourceById.get("phase-checklists-pdf");
+  const phase4Hints = resourceById.get("phase-4-helpful-hints");
   const body = `
   <main id="main-content">
     <section class="hero hero-compact">
@@ -283,7 +284,7 @@ function landingPage() {
           <p>Each phase page has its steps, definition of done, evidence and resources. Phase 3 brings the completed research into one Excel workbook; Phase 4 presents the integrated recommendation. Four-person teams cover all five roles by assigning two roles to one member.</p>
         </div>
         <div class="phase-entry-grid">
-          ${model.phases.map((phase) => `<article class="phase-entry-card"><p class="phase-number">Phase ${phase.number}</p><h3>${escapeHtml(phase.title)}</h3><p>${escapeHtml(phase.tagline)}</p><a class="button button-primary" href="${escapeHtml(phasePath(phase))}">Open Phase ${phase.number} checklist <span aria-hidden="true">→</span></a></article>`).join("\n")}
+          ${model.phases.map((phase) => `<article class="phase-entry-card"><p class="phase-number">Phase ${phase.number}</p><h3>${escapeHtml(phase.title)}</h3><p>${escapeHtml(phase.tagline)}</p>${phase.id === "phase-4" ? `<p><a href="${escapeHtml(phase4Hints.path)}">${escapeHtml(phase4Hints.label)}</a></p>` : ""}<a class="button button-primary" href="${escapeHtml(phasePath(phase))}">Open Phase ${phase.number} checklist <span aria-hidden="true">→</span></a></article>`).join("\n")}
         </div>
       </section>
 

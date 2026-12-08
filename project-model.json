@@ -1205,6 +1205,7 @@
         "One team PowerPoint presentation and an integrated oral presentation with Q&A."
       ],
       "resources": [
+        "phase-4-helpful-hints",
         "phase-3-portfolio-instructions",
         "canvas-submission-guide",
         "phase-3-assessment",
@@ -1580,6 +1581,14 @@
       "type": "XLSX",
       "path": "files/BUS331_Investment_Committee_Decision_Record_Student.xlsx",
       "description": "Five-role Analyst Decision Log with recommendations, alternatives rejected, key trade-offs, PM integration, residual-risk and hedge/no-hedge evidence, votes, dissent, actions, and AI audit trail.",
+      "audience": "student"
+    },
+    {
+      "id": "phase-4-helpful-hints",
+      "label": "Helpful hints for Phase 4",
+      "type": "Canva",
+      "path": "https://canva.link/alo6sjj4zqvkujx",
+      "description": "Review these hints as you prepare your team presentation.",
       "audience": "student"
     },
     {
